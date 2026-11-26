@@ -84,35 +84,7 @@ trainer = SFTTrainer(
     processing_class=tokenizer,
 )
 trainer.train()
-```
-## Why Lilax?
-
-- **Integration with HuggingFace hub.** Models are automatically converted between the HuggingFace and JAX file formats. Models you train in Lilax can be uploaded to HuggingFace hub without .
-- **Mixed precision training.** Utilize the data types you were promised by your GPU's specs sheet, but were impossible to use for training like [FP8](docs/guides/models/fp8.md) or [NVFP4](docs/guides/models/nvfp4.md) for an up to 4x higher compute ceiling on supported hardware.
-- **QAT Training** Finetune LLMs to learn to be quantized. With [QAT](docs/guides/models/qat.md) training you can reduce the quantization error significantly 
-- **Fit larger models in memory.** Use [Gradient Checkpointing](docs/reference/execution/execution-profile-compute.md#remat)
-  and [CPU offload](docs/guides/training/optimization.md#offload-memory) to fit models on your GPUs that previously ran out of memory.
-- **Find what slows training** Use the [XProf Web UI](docs/guides/training/callbacks.md#capture-profiles) to see how efficiently your model is training compared to what your hardware allows, and what is slowing it down.
-- **Less communication between machines** Speed up your training on multi-gpu setups lacking NVLink or fast PCI Express lanes with Google's [DiLoCo](docs/reference/execution/runtime.md#dilococonfig) training algorithm.
-- **Distil from larger models** Train smaller student models to imitate more powerful teachers, without having to keep both models loaded using [Offline distillation](docs/guides/training/distillation.md#train-from-saved-records).
-
-Lilax is a [JAX](https://github.com/jax-ml/jax) framework for training and running language models on GPUs
-and TPUs. [Fine-tune on your own data](docs/guides/training/sft.md), train
-[LoRA or QLoRA adapters](docs/guides/training/lora.md), teach models through
-[rewards](docs/guides/training/grpo.md), or [train from scratch](docs/guides/training/pretraining.md)
-with familiar Hugging Face-style model, dataset, and Trainer APIs.
-
-JAX's compiled training, memory controls, and tools for splitting work across devices are integrated
-into those workflows. You can select FP8 or NVFP4 training, add quantization-aware training, and capture
-performance profiles without writing a separate training loop.
-
-Much of Lilax's code comes from [MaxText](https://github.com/AI-Hypercomputer/maxtext), including model and
-distributed-training implementations. Lilax reworks the architecture and user workflows and adds its own
-implementations and integrations.
-
-Supported model families include Qwen, Llama, Gemma, DeepSeek, Mixtral, and GPT-OSS, with dense and
-mixture-of-experts models. See the [model list](docs/reference/models/models.md#supported-model-identities)
-for exact checkpoints and supported loading and export formats.
+``` 
 
 ## Why Lilax?
 
